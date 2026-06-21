@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgroEase Farmer Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f9f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background: white;
+            padding: 25px;
+            width: 100%;
+            max-width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #256428;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h2>AgroEase Farmer Login 🌾</h2>
+
+    <input type="text" id="mobile" placeholder="Enter 10-digit Mobile Number">
+
+    <button onclick="sendOTP()">Send OTP</button>
+
+    <input type="text" id="otp" placeholder="Enter OTP">
+
+    <button onclick="verifyOTP()">Verify OTP</button>
+
+    <div id="recaptcha-container"></div>
+
+</div>
+
+
+<script>
+
+    // Import the functions you need from the SDKs you need
+
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCXYSVY2ZqY86zfvEIJWo2w60J9zhqdKuE",
+  authDomain: "agroease-bd097.firebaseapp.com",
+  projectId: "agroease-bd097",
+  storageBucket: "agroease-bd097.firebasestorage.app",
+  messagingSenderId: "869283695004",
+  appId: "1:869283695004:web:ca62f23aac4f10d5cea059"
+};
+
+
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    const auth = firebase.auth();
+
+
+    // Initialize reCAPTCHA
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+        'recaptcha-container',
+        {
+            size: 'invisible'
+        }
+    );
+
+
+    let confirmationResult;
+
+
+    // Send OTP
+    function sendOTP() {
+
+        const mobile = document.getElementById("mobile").value;
+
+        if (mobile.length !== 10) {
+            alert("Please enter valid 10-digit mobile number");
+            return;
+        }
+
+        const phoneNumber = "+91" + mobile;
+
+        auth.signInWithPhoneNumber(phoneNumber, window.recaptchaVerifier)
+            .then(function (result) {
+
+                confirmationResult = result;
+                alert("OTP sent successfully ✅");
+
+            })
+            .catch(function (error) {
+
+                alert("Error: " + error.message);
+
+            });
+    }
+
+
+    // Verify OTP
+    function verifyOTP() {
+
+        const otp = document.getElementById("otp").value;
+
+        if (!confirmationResult) {
+            alert("Please request OTP first");
+            return;
+        }
+
+        confirmationResult.confirm(otp)
+            .then(function () {
+
+                // ✅ OTP verified → Go to dashboard
+                window.location.href = "/dashboard";
+
+            })
+            .catch(function () {
+
+                alert("Invalid OTP ❌");
+
+            });
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>Rain Alert - AgroEase</title>-->
+<!--    <style>-->
+<!--        body{-->
+<!--            font-family: Arial, sans-serif;-->
+<!--            background:#f5f7fb;-->
+<!--            padding:20px;-->
+<!--        }-->
+<!--        .container{-->
+<!--            max-width: 650px;-->
+<!--            margin:auto;-->
+<!--        }-->
+<!--        .box{-->
+<!--            background:white;-->
+<!--            padding:20px;-->
+<!--            border-radius:12px;-->
+<!--            box-shadow:0 4px 10px rgba(0,0,0,0.08);-->
+<!--        }-->
+<!--        .title{-->
+<!--            font-size:22px;-->
+<!--            margin-bottom:15px;-->
+<!--        }-->
+<!--        .row{-->
+<!--            display:flex;-->
+<!--            gap:10px;-->
+<!--            margin-bottom:12px;-->
+<!--        }-->
+<!--        input{-->
+<!--            flex:1;-->
+<!--            padding:10px;-->
+<!--            border:1px solid #ccc;-->
+<!--            border-radius:8px;-->
+<!--            outline:none;-->
+<!--        }-->
+<!--        button{-->
+<!--            width:100%;-->
+<!--            padding:10px;-->
+<!--            border:none;-->
+<!--            border-radius:8px;-->
+<!--            background:#1e88e5;-->
+<!--            color:white;-->
+<!--            font-size:16px;-->
+<!--            cursor:pointer;-->
+<!--        }-->
+<!--        button:hover{-->
+<!--            background:#1565c0;-->
+<!--        }-->
+<!--        .error{-->
+<!--            margin-top:10px;-->
+<!--            color:red;-->
+<!--            font-weight:bold;-->
+<!--        }-->
+<!--        .card{-->
+<!--            margin-top:20px;-->
+<!--            padding:18px;-->
+<!--            border-radius:12px;-->
+<!--            background:white;-->
+<!--            box-shadow:0 4px 10px rgba(0,0,0,0.08);-->
+<!--        }-->
+<!--        .rain-yes{-->
+<!--            color:#d32f2f;-->
+<!--            font-weight:bold;-->
+<!--            font-size:18px;-->
+<!--        }-->
+<!--        .rain-no{-->
+<!--            color:#2e7d32;-->
+<!--            font-weight:bold;-->
+<!--            font-size:18px;-->
+<!--        }-->
+<!--        .info{-->
+<!--            margin-top:10px;-->
+<!--            font-size:16px;-->
+<!--            line-height:1.6;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+
+<!--<body>-->
+<!--<div class="container">-->
+
+<!--    <div class="box">-->
+<!--        <div class="title">🌧️ Rain Alert</div>-->
+
+<!--        <form action="/rain-alert" method="get">-->
+<!--            <div class="row">-->
+<!--                <input type="text" name="district" placeholder="Enter District (Required)" required-->
+<!--                       th:value="${district}">-->
+<!--                <input type="text" name="village" placeholder="Enter Village/Municipality (Optional)"-->
+<!--                       th:value="${village}">-->
+<!--            </div>-->
+
+<!--            <button type="submit">Check Weather</button>-->
+<!--        </form>-->
+
+<!--        <div class="error" th:if="${error}" th:text="${error}"></div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Weather Output &ndash;&gt;-->
+<!--    <div class="card" th:if="${place != null}">-->
+<!--        <h3>📍 <span th:text="${place}"></span></h3>-->
+
+<!--        <div th:if="${rainExpected == true}" class="rain-yes">-->
+<!--            🌧️ Rain is Expected / Raining!-->
+<!--        </div>-->
+
+<!--        <div th:if="${rainExpected == false}" class="rain-no">-->
+<!--            ☀️ No Rain Expected Now-->
+<!--        </div>-->
+
+<!--        <div class="info">-->
+<!--            🌡️ Temperature: <b><span th:text="${temp}"></span> °C</b><br>-->
+<!--            💧 Humidity: <b><span th:text="${humidity}"></span> %</b><br>-->
+<!--            ☁️ Condition: <b><span th:text="${weatherData.weather[0].description}"></span></b>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Rain Alert</title>
+
+    <script>
+
+        function getRainAlert() {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(function(position) {
+
+                    let lat = position.coords.latitude;
+                    let lon = position.coords.longitude;
+
+                    window.location.href =
+                    "/rain-alert-location?lat=" + lat + "&lon=" + lon;
+
+                });
+
+            } else {
+
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+<h2>Rain Alert</h2>
+
+<button onclick="getRainAlert()">
+    Check Rain Alert From My Location
+</button>
+
+<br><br>
+
+<div th:if="${temp}">
+    Temperature: <span th:text="${temp}"></span> °C
+</div>
+
+<div th:if="${humidity}">
+    Humidity: <span th:text="${humidity}"></span> %
+</div>
+
+<div th:if="${rainExpected}">
+    Rain Expected: Yes
+</div>
+
+<div th:if="${rainExpected == false}">
+    Rain Expected: No
+</div>
+
+<div th:if="${error}">
+    <p style="color:red" th:text="${error}"></p>
+</div>
+
+</body>
+
+</html>

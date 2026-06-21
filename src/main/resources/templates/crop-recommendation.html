@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Recommendation System</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background-image: url("https://images.unsplash.com/photo-1523348837708-15d4a09cfac2");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .page {
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            margin-top: 40px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .card {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #81c784;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: linear-gradient(to right, #2e7d32, #43a047);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #1b5e20, #2e7d32);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <h1>🌾 Crop Recommendation System</h1>
+        <p>Smart farming using data-driven decisions</p>
+    </div>
+
+    <div class="card">
+        <form>
+
+            <div class="form-group">
+                <label>Soil Type</label>
+                <select>
+                    <option>Black</option>
+                    <option>Red</option>
+                    <option>Alluvial</option>
+                    <option>Laterite</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Season</label>
+                <select>
+                    <option>Kharif</option>
+                    <option>Rabi</option>
+                    <option>Zaid</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Land Size (acres)</label>
+                <input type="number" step="0.1" placeholder="Eg: 1.5">
+            </div>
+
+            <div class="form-group">
+                <label>Rainfall (mm)</label>
+                <input type="number" placeholder="Eg: 800">
+            </div>
+
+            <button type="submit">🌱 Recommend Crop</button>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:replace="~{layout :: content}">
+
+    <h2>Dairy Market Prices</h2>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Unit</th>
+            <th>Market</th>
+        </tr>
+
+        <tr th:each="p : ${prices}">
+            <td th:text="${p.productName}"></td>
+            <td th:text="${p.price}"></td>
+            <td th:text="${p.unit}"></td>
+            <td th:text="${p.marketName}"></td>
+        </tr>
+    </table>
+
+</div>
+
+</html>

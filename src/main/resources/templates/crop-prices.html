@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crop Market Prices</title>
+
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background-image: url("https://images.unsplash.com/photo-1523741543316-beb7fc7023d8");
+        background-size: cover;
+        background-position: center;
+    }
+
+    .page {
+        min-height: 100vh;
+        background: rgba(0, 0, 0, 0.65);
+        padding: 30px;
+    }
+
+    /* Header */
+    .header {
+        text-align: center;
+        color: #ffffff;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        font-size: 36px;
+        margin-bottom: 5px;
+    }
+
+    .header p {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+
+    /* Table Container */
+    .table-container {
+        background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        overflow-x: auto;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+
+    th {
+        background: linear-gradient(to right, #2e7d32, #43a047);
+        color: white;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    td {
+        padding: 10px;
+        background-color: #f1f8e9;
+        border-bottom: 1px solid #c5e1a5;
+        font-size: 14px;
+    }
+
+    tr:hover td {
+        background-color: #dcedc8;
+    }
+
+    caption {
+        caption-side: bottom;
+        margin-top: 12px;
+        font-size: 14px;
+        color: #1b5e20;
+        font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        th, td {
+            font-size: 13px;
+            padding: 8px;
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <h1>📊 Crop Market Prices</h1>
+    <p>Market: All Markets | Year: 2026</p>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+      <tr>
+        <th>Crop</th>
+        <th>Price</th>
+        <th>Unit</th>
+        <th>Date</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr>
+        <td>Paddy</td>
+        <td>2150</td>
+        <td>Quintal</td>
+        <td>2026-01-07</td>
+      </tr>
+      <tr>
+        <td>Cotton</td>
+        <td>6800</td>
+        <td>Quintal</td>
+        <td>2026-01-07</td>
+      </tr>
+      <tr>
+        <td>Maize</td>
+        <td>1950</td>
+        <td>Quintal</td>
+        <td>2026-01-07</td>
+      </tr>
+      <tr>
+        <td>Red Gram</td>
+        <td>7200</td>
+        <td>Quintal</td>
+        <td>2026-01-07</td>
+      </tr>
+      </tbody>
+
+      <caption>Latest crop prices fetched from all major markets</caption>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

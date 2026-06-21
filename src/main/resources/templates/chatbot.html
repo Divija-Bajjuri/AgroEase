@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <title>AgroEase Chatbot</title>
+
+    <style>
+
+        #chatBox{
+        height:400px;
+        width:400px;
+        border:1px solid gray;
+        overflow-y:auto;
+        padding:10px;
+        }
+
+    </style>
+
+    <script>
+
+        async function sendMessage(){
+
+        let input=document.getElementById("userInput").value;
+
+        let response=await fetch("/chatbot/ask",{
+        method:"POST",
+        headers:{
+        "Content-Type":"application/json"
+        },
+        body:JSON.stringify({message:input})
+        });
+
+        let data=await response.json();
+
+        let chatBox=document.getElementById("chatBox");
+
+        chatBox.innerHTML+=
+        "<p><b>You:</b> "+input+"</p>";
+
+        chatBox.innerHTML+=
+        "<p><b>Bot:</b> "+data.reply+"</p>";
+
+        document.getElementById("userInput").value="";
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+<h2>AgroEase Assistant</h2>
+
+<div id="chatBox"></div>
+
+<input id="userInput" placeholder="Ask about crops, rain, markets...">
+
+<button onclick="sendMessage()">Send</button>
+
+</body>
+</html>
